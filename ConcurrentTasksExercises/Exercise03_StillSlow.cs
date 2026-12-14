@@ -1,0 +1,28 @@
+using System;
+using System.Diagnostics; // Stopwatch
+using System.Threading.Tasks;
+
+namespace Exercise03
+{
+    class Program
+    {
+        static async Task Main()
+        {
+            Stopwatch stopwatch = Stopwatch.StartNew();
+
+            Task first = UploadAsync("photo.jpg", 1500);
+            await first;
+            Task second = UploadAsync("video.mp4", 2000);
+            await second;
+
+            stopwatch.Stop();
+            Console.WriteLine($"Uploaded in {stopwatch.Elapsed.TotalSeconds:F1} seconds");
+        }
+
+        static async Task UploadAsync(string file, int ms)
+        {
+            await Task.Delay(ms);
+            Console.WriteLine($"{file} uploaded");
+        }
+    }
+}
