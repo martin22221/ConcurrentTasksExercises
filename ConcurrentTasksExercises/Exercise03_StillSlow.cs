@@ -11,8 +11,8 @@ namespace Exercise03
             Stopwatch stopwatch = Stopwatch.StartNew();
 
             Task first = UploadAsync("photo.jpg", 1500);
-            await first;
             Task second = UploadAsync("video.mp4", 2000);
+            await first;
             await second;
 
             stopwatch.Stop();
