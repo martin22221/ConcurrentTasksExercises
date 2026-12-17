@@ -9,7 +9,7 @@ namespace Exercise14
         {
             try
             {
-                SaveGameAsync();
+                await SaveGameAsync();
             }
             catch (Exception ex)
             {
