@@ -10,7 +10,8 @@ namespace Exercise10
             Task<string> bus = ArriveAsync("Bus 12", 2000);
             Task<string> tram = ArriveAsync("Tram 5", 1000);
 
-            string first = await Task.WhenAny(bus, tram);
+            Task<string> firstTask = await Task.WhenAny(bus, tram);
+            string first = await firstTask;
 
             Console.WriteLine($"Get on the {first}!");
         }
